@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "author": "MrCode",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { "macAddress": "A4:CF:12:34:56:78" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoWater",
+      "top": 199.6,
+      "left": 278.4,
+      "attrs": { "hornColor": "#ccc" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoDetergent",
+      "top": 199.6,
+      "left": 451.2,
+      "attrs": { "hornColor": "#ccc" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnCycle",
+      "top": 239.9,
+      "left": -188.5,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnStart",
+      "top": 239.9,
+      "left": -111.7,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -185.6,
+      "left": 24.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -118.8,
+      "left": -140.2,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -118.8,
+      "left": -188.2,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 13.8, "left": 595.3, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -4.8,
+      "left": -125.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 4.8,
+      "left": -173.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "cell2",
+      "top": -170.2,
+      "left": 434.6,
+      "attrs": { "type": "50kg" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "servoWater:GND", "esp:GND.2", "black", [ "h-163.2", "v-220.8" ] ],
+    [ "servoWater:V+", "esp:5V", "red", [ "v-9.5", "h-163.2", "v-192" ] ],
+    [ "servoWater:PWM", "esp:13", "orange", [ "v-19", "h-163.2", "v-86.4" ] ],
+    [ "servoDetergent:GND", "esp:GND.2", "black", [ "h-163.2", "v-220.8" ] ],
+    [ "servoDetergent:V+", "esp:5V", "red", [ "v-9.5", "h-163.2", "v-192" ] ],
+    [ "servoDetergent:PWM", "esp:12", "orange", [ "v-19", "h-163.2", "v-86.4" ] ],
+    [ "btnCycle:2.l", "esp:GND.1", "black", [ "h-0.2", "v-76.8" ] ],
+    [ "btnCycle:1.l", "esp:25", "violet", [ "v-124.8", "h100.61" ] ],
+    [ "btnStart:2.l", "esp:GND.1", "black", [ "v-76.8", "h90.81" ] ],
+    [ "btnStart:1.l", "esp:26", "green", [ "v0" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "v105.6", "h71.96" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-57.6", "v345.7" ] ],
+    [ "lcd1:SDA", "esp:21", "purple", [ "v86.6", "h71.96" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "v77.1", "h71.96" ] ],
+    [ "rtc1:VCC", "esp:3V3", "red", [] ],
+    [ "rtc1:GND", "esp:GND.1", "black", [] ],
+    [ "rtc1:SDA", "esp:21", "purple", [] ],
+    [ "rtc1:SCL", "esp:22", "green", [] ],
+    [ "esp:2", "r1:2", "gray", [ "h-14.21" ] ],
+    [ "r1:1", "ledGreen:A", "gray", [ "h0" ] ],
+    [ "ledGreen:C", "esp:GND.3", "black", [ "v0" ] ],
+    [ "esp:14", "r2:2", "blue", [ "h0" ] ],
+    [ "r2:1", "ledRed:A", "blue", [ "h0" ] ],
+    [ "ledRed:C", "esp:GND.3", "black", [ "h0.4", "v230.4" ] ],
+    [ "esp:GND.1", "cell2:GND", "black", [ "h369.79", "v-268.5" ] ],
+    [ "esp:5", "cell2:DT", "blue", [ "h273.64", "v-230.4", "h76.8" ] ],
+    [ "esp:4", "cell2:SCK", "gold", [ "h273.64", "v-259.2", "h76.8" ] ],
+    [ "esp:3V3", "cell2:VCC", "red", [ "h369.79", "v-144", "h76.8" ] ]
+  ],
+  "dependencies": {}
+}

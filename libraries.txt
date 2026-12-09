@@ -1,0 +1,6 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+Modest-IoT-Nano-Framework@2.0.0
+RTClib
+ArduinoJson
